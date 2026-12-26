@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>拱猪 · 除羊全亮</title>
+<style>
+  #btnStop { background: #6a2a2a; color: #fff; border: 1px solid #a55; }
+  .seat-score { font-size: 15px; font-weight: bold; margin-top: 2px; }
+</style>
+<link rel="stylesheet" href="style.css?v=20261018g">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="title">拱猪 <span class="sub">QQ规则 · 记分×12</span></div>
+    <div class="controls">
+      <label>模式
+        <select id="modeSel">
+          <option value="exceptSheep" selected>除羊全亮</option>
+          <option value="all">全亮</option>
+          <option value="free">自由亮牌</option>
+        </select>
+      </label>
+      <button id="btnStart" class="primary">开始游戏</button>
+      <button id="btnNew" disabled>新的一局</button>
+      <button id="btnStop">停止</button>
+      <label class="switch"><input type="checkbox" id="autoToggle"> 自动对弈</label>
+      <label>你(挂机)
+        <select id="myAISel">
+          <option value="heuristic" selected>稳健</option>
+          <option value="greedy">激进</option>
+          <option value="random">生手</option>
+        </select>
+      </label>
+      <select id="speedSel">
+        <option value="2000" selected>2秒</option>
+        <option value="900">慢</option>
+        <option value="350" >中</option>
+        <option value="60">快</option>
+      </select>
+    </div>
+  </header>
+
+  <div id="table">
+    <div id="seatTop" class="seat">
+      <div class="seat-name">对家</div>
+      <div class="seat-cards"><div class="cardback"></div><div class="seat-count">13</div></div>
+      <div class="seat-score"></div>
+      <div class="seat-hand"></div>
+      <div class="seat-exposed"></div>
+      <div class="seat-captured"></div>
+    </div>
+    <div id="seatLeft" class="seat">
+      <div class="seat-name">左家</div>
+      <div class="seat-cards"><div class="cardback"></div><div class="seat-count">13</div></div>
+      <div class="seat-score"></div>
+      <div class="seat-hand"></div>
+      <div class="seat-exposed"></div>
+      <div class="seat-captured"></div>
+    </div>
+    <div id="seatRight" class="seat">
+      <div class="seat-name">右家</div>
+      <div class="seat-cards"><div class="cardback"></div><div class="seat-count">13</div></div>
+      <div class="seat-score"></div>
+      <div class="seat-hand"></div>
+      <div class="seat-exposed"></div>
+      <div class="seat-captured"></div>
+    </div>
+    <div id="seatBottom" class="seat">
+      <div class="seat-name">你</div>
+      <div class="seat-cards"><div class="cardback"></div><div class="seat-count">13</div></div>
+      <div class="seat-score"></div>
+      <div class="seat-hand"></div>
+      <div class="seat-exposed"></div>
+      <div class="seat-captured"></div>
+    </div>
+
+    <div id="center">
+      <div id="trick0" class="trick-slot"></div>
+      <div id="trick1" class="trick-slot"></div>
+      <div id="trick2" class="trick-slot"></div>
+      <div id="trick3" class="trick-slot"></div>
+      <div id="status">准备中…</div>
+      <div id="algoLine" class="algo-line"></div>
+    </div>
+
+    <div id="handWrap">
+      <div id="hand"></div>
+      <div id="handHint"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div id="leftArea">
+      <div id="outside">
+        <div class="panel-title">外面未出的牌</div>
+        <div id="outsideBody"></div>
+      </div>
+      <div id="logPanel">
+        <div class="log-title">对局记录</div>
+        <div id="log"></div>
+      </div>
+    </div>
+    <div id="scorePanel">
+      <div class="panel-title">玩家积分</div>
+      <table id="scoreTable">
+        <thead><tr><th>玩家</th><th>本局原始分</th><th>本局积分</th><th>累计积分</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </footer>
+</div>
+<script src="engine.js?v=20261018g"></script>
+<script src="ai.js?v=20261018g"></script>
+<script src="scenario.js?v=20261018g"></script>
+<script src="seats.js?v=20261018g"></script>
+<script src="main.js?v=20261018g"></script>
+</body>
+</html>

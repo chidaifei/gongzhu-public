@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 训练产物 / 权重 / 日志（体积大，不进仓库）
+gz_zero_runs/
+rl/checkpoints/
+*.pt
+*.pth
+*.npz
+*.log
+*.jsonl
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
